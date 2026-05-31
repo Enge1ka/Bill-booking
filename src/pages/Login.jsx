@@ -17,10 +17,15 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault()
     setLoading(true)
-    const { error } = await signIn(email, password)
-    setLoading(false)
-    if (error) toast.error('Invalid email or password')
-    else navigate('/')
+    try {
+      const { error } = await signIn(email, password)
+      if (error) toast.error('Invalid email or password')
+      else navigate('/')
+    } catch {
+      toast.error('Cannot reach server — check your connection or try again shortly')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
